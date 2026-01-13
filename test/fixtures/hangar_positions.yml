@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  hangar: one
+  aircraft: one
+  x: 1.5
+  'y': 1.5
+  rotation: 1.5
+  start_date: 2026-01-07
+  end_date: 2026-01-07
+
+two:
+  hangar: two
+  aircraft: two
+  x: 1.5
+  'y': 1.5
+  rotation: 1.5
+  start_date: 2026-01-07
+  end_date: 2026-01-07

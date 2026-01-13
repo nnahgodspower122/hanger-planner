@@ -1,0 +1,97 @@
+<svg
+  viewBox="0 0 <%= hangar.width %> <%= hangar.height %>"
+  width="<%= hangar.width * 10 %>"
+  height="<%= hangar.height * 10 %>"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M10 0H0V10" fill="none" stroke="#e2e8f0" stroke-width="0.3"/>
+    </pattern>
+    <filter id="softShadow">
+      <feDropShadow dx="0.6" dy="0.6" stdDeviation="0.6" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="<%= hangar.width / 2 %>" y="3" text-anchor="middle" font-size="2.5" font-weight="bold" fill="#0f172a">
+    <%= hangar.name %> - <%= Date.today.strftime("%Y-%m-%d") %>
+  </text>
+
+  <!-- Floor -->
+  <rect width="100%" height="100%" fill="url(#grid)" />
+  <rect width="100%" height="100%" fill="#f8fafc" opacity="0.6" />
+
+  <!-- Hangar outline -->
+  <% if hangar.svg_layout.present? %>
+    <%= raw hangar.svg_layout %>
+  <% else %>
+    <rect
+      x="0" y="0"
+      width="<%= hangar.width %>"
+      height="<%= hangar.height %>"
+      fill="none"
+      stroke="#94a3b8"
+      stroke-width="0.8"
+    />
+  <% end %>
+
+  <!-- Aircraft -->
+  <% hangar_positions.each do |position| %>
+    <% aircraft = position.aircraft %>
+    <% type = aircraft.aircraft_type %>
+
+    <g transform="translate(<%= position.x %>, <%= position.y %>) rotate(<%= position.rotation || 0 %>)">
+      <!-- Shadow -->
+      <ellipse
+        cx="0"
+        cy="<%= type.wingspan / 4 %>"
+        rx="<%= type.length / 2.4 %>"
+        ry="<%= type.wingspan / 6 %>"
+        fill="#000"
+        opacity="0.15"
+        filter="url(#softShadow)"
+      />
+
+      <!-- Aircraft -->
+      <% if type.svg_shape.present? && !type.svg_shape.include?('http') %>
+        <%= raw type.svg_shape %>
+      <% else %>
+        <!-- Fallback aircraft shape -->
+        <% l = type.length || 8.0 %>
+        <% w = type.wingspan || 10.0 %>
+        <g class="aircraft-body">
+          <ellipse cx="0" cy="0" rx="<%= l / 2 * 0.6 %>" ry="<%= l / 10 %>" fill="#3b82f6" stroke="#1e40af" stroke-width="0.25"/>
+          <path d="M <%= -w / 2 %> <%= -l / 15 %> L <%= -w / 2 * 0.8 %> <%= -l / 8 %> L <%= w / 2 * 0.8 %> <%= -l / 8 %> L <%= w / 2 %> <%= -l / 15 %> L <%= w / 2 %> <%= l / 15 %> L <%= w / 2 * 0.8 %> <%= l / 8 %> L <%= -w / 2 * 0.8 %> <%= l / 8 %> L <%= -w / 2 %> <%= l / 15 %> Z" fill="#2563eb" stroke="#1e40af" stroke-width="0.25" opacity="0.9"/>
+          <ellipse cx="<%= l / 2 * 0.6 %>" cy="0" rx="<%= l / 12 %>" ry="<%= l / 14 %>" fill="#2563eb" stroke="#1e40af" stroke-width="0.25"/>
+          <path d="M <%= -l / 2 * 0.6 %> 0 L <%= -l / 2 * 0.9 %> <%= -l / 12 %> L <%= -l / 2 * 0.9 %> <%= l / 12 %> Z" fill="#2563eb" stroke="#1e40af" stroke-width="0.25"/>
+          <circle cx="<%= l / 2 * 0.2 %>" cy="0" r="<%= l / 18 %>" fill="#93c5fd" opacity="0.6"/>
+          <circle cx="<%= -l / 2 * 0.1 %>" cy="0" r="<%= l / 22 %>" fill="#93c5fd" opacity="0.6"/>
+        </g>
+      <% end %>
+
+      <!-- Label -->
+      <g>
+        <rect
+          x="-3.2"
+          y="<%= type.wingspan / 2 + 0.6 %>"
+          width="6.4"
+          height="2.2"
+          rx="0.4"
+          fill="white"
+          stroke="#cbd5e1"
+          stroke-width="0.2"
+        />
+        <text
+          x="0"
+          y="<%= type.wingspan / 2 + 2 %>"
+          text-anchor="middle"
+          font-size="1.4"
+          font-weight="600"
+          fill="#0f172a">
+          <%= aircraft.tail_number %>
+        </text>
+      </g>
+    </g>
+  <% end %>
+</svg>

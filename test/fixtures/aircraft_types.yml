@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  manufacturer: MyString
+  model: MyString
+  length: 1.5
+  wingspan: 1.5
+  svg_shape: MyText
+
+two:
+  manufacturer: MyString
+  model: MyString
+  length: 1.5
+  wingspan: 1.5
+  svg_shape: MyText

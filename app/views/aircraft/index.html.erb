@@ -1,0 +1,74 @@
+<div class="max-w-7xl mx-auto px-6 py-8">
+  <div class="mb-4">
+    <%= link_to "← Back to Hangars", hangars_path, class: "text-slate-600 hover:text-slate-900" %>
+  </div>
+
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h1 class="text-3xl font-bold text-slate-900">Aircraft</h1>
+      <p class="text-slate-600 mt-1">Manage your aircraft fleet</p>
+    </div>
+    <%= link_to "Add Aircraft", new_aircraft_path,
+        class: "px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors" %>
+  </div>
+
+  <% if @aircraft.any? %>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-700 uppercase tracking-wider">Tail Number</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-700 uppercase tracking-wider">Type</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-700 uppercase tracking-wider">Status</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-slate-700 uppercase tracking-wider">Location</th>
+            <th class="px-6 py-3 text-right text-xs font-medium text-slate-700 uppercase tracking-wider">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-slate-200">
+          <% @aircraft.each do |aircraft| %>
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="font-semibold text-slate-900"><%= aircraft.tail_number %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <div class="text-sm text-slate-900"><%= aircraft.aircraft_type.manufacturer %></div>
+                <div class="text-xs text-slate-500"><%= aircraft.aircraft_type.model %></div>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap">
+                <% if aircraft.status.present? %>
+                  <span class="px-2 py-1 text-xs rounded-full <%= status_badge_class(aircraft.status) %>">
+                    <%= aircraft.status.titleize %>
+                  </span>
+                <% else %>
+                  <span class="text-slate-400 text-sm">-</span>
+                <% end %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600">
+                <% if aircraft.hangar_position %>
+                  <%= aircraft.hangar.name %>
+                <% else %>
+                  <span class="text-slate-400">Not positioned</span>
+                <% end %>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                <%= link_to "Edit", edit_aircraft_path(aircraft),
+                    class: "text-blue-600 hover:text-blue-900" %>
+                <%= button_to "Delete", aircraft_path(aircraft),
+                    method: :delete,
+                    data: { turbo_confirm: "Are you sure you want to delete #{aircraft.tail_number}?" },
+                    class: "text-red-600 hover:text-red-900" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="text-center py-20 bg-slate-50 rounded-xl border-2 border-dashed border-slate-300">
+      <h3 class="text-xl font-semibold text-slate-700 mb-2">No Aircraft Found</h3>
+      <p class="text-slate-600 mb-4">Get started by adding your first aircraft</p>
+      <%= link_to "Add Aircraft", new_aircraft_path,
+          class: "inline-block px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors" %>
+    </div>
+  <% end %>
+</div>

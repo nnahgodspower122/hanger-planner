@@ -1,0 +1,14 @@
+<div class="max-w-2xl mx-auto px-6 py-8">
+  <div class="mb-4">
+    <%= link_to "← Back to Aircraft", aircraft_index_path, class: "text-slate-600 hover:text-slate-900" %>
+  </div>
+
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-slate-900">Add New Aircraft</h1>
+    <p class="text-slate-600 mt-1">Register a new aircraft in the fleet</p>
+  </div>
+
+  <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+    <%= render "form", aircraft: @aircraft %>
+  </div>
+</div>

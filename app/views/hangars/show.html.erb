@@ -1,0 +1,265 @@
+<%= turbo_frame_tag "hangar_layout" do %>
+  <% if @hangar %>
+    <div class="w-full space-y-6">
+
+      <div class="sticky top-20 z-10 bg-white/95 backdrop-blur-lg border-b border-slate-200 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <%= link_to hangars_path, class: "inline-flex items-center gap-2 text-slate-600 hover:text-blue-600 font-medium transition-colors" do %>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+              </svg>
+              Back to Hangars
+            <% end %>
+            <div class="border-l border-slate-300 pl-4">
+              <h1 class="text-2xl font-bold text-slate-900 flex items-center gap-2">
+                <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                </svg>
+                <%= @hangar.name %>
+              </h1>
+              <p class="text-sm text-slate-600 flex items-center gap-3 mt-1">
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/>
+                  </svg>
+                  <%= @hangar.width %>m × <%= @hangar.height %>m
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                  </svg>
+                  <%= pluralize(@hangar_positions.count, "aircraft") %>
+                </span>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <% unless @viewer_mode %>
+              <%= link_to export_hangar_path(@hangar, format: :svg), class: "inline-flex items-center gap-2 px-4 py-2 text-sm bg-slate-600 text-white rounded-xl hover:bg-slate-700 shadow-md hover:shadow-lg transition-all font-medium" do %>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+                Export SVG
+              <% end %>
+              <%= link_to aircraft_index_path, class: "inline-flex items-center gap-2 px-4 py-2 text-sm bg-green-600 text-white rounded-xl hover:bg-green-700 shadow-md hover:shadow-lg transition-all font-medium" do %>
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                </svg>
+                Manage Aircraft
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="max-w-7xl mx-auto px-6 pb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+          <div class="lg:col-span-3 bg-white rounded-2xl shadow-xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"/>
+                </svg>
+                Hangar Floor Plan
+              </h3>
+              <% unless @viewer_mode %>
+                <span class="text-xs text-slate-500 bg-blue-50 px-3 py-1 rounded-full">
+                  Drag aircraft to reposition
+                </span>
+              <% end %>
+            </div>
+            <svg
+              viewBox="0 0 <%= @hangar.width %> <%= @hangar.height %>"
+              class="w-full max-h-[75vh] bg-gradient-to-br from-slate-50 to-slate-100 rounded-xl border-2 border-slate-300 shadow-inner"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+            <defs>
+              <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+                <path d="M10 0H0V10" fill="none" stroke="#e2e8f0" stroke-width="0.3"/>
+              </pattern>
+              <filter id="softShadow">
+                <feDropShadow dx="0.6" dy="0.6" stdDeviation="0.6" flood-opacity="0.25"/>
+              </filter>
+            </defs>
+
+            <rect width="100%" height="100%" fill="url(#grid)" />
+            <rect width="100%" height="100%" fill="#f8fafc" opacity="0.6" />
+
+            <% if @hangar.svg_layout.present? %>
+              <%= raw @hangar.svg_layout %>
+            <% else %>
+              <rect
+                x="0" y="0"
+                width="<%= @hangar.width %>"
+                height="<%= @hangar.height %>"
+                fill="none"
+                stroke="#94a3b8"
+                stroke-width="0.8"
+              />
+            <% end %>
+
+            <!-- Aircraft -->
+            <% @hangar_positions.each do |position| %>
+              <% aircraft = position.aircraft %>
+              <% type = aircraft.aircraft_type %>
+
+              <g
+                id="hangar_position_<%= position.id %>"
+                data-controller="drag"
+                data-drag-position-id-value="<%= position.id %>"
+                data-drag-update-url-value="<%= hangar_position_path(position) %>"
+                data-drag-viewer-mode-value="<%= @viewer_mode %>"
+                data-action="<%= 'mousedown->drag#mousedown mouseenter->drag#highlight mouseleave->drag#unhighlight' unless @viewer_mode %>"
+                transform="translate(<%= position.x %>, <%= position.y %>) rotate(<%= position.rotation || 0 %>)"
+                class="focus:outline-none"
+              >
+                <!-- Shadow -->
+                <ellipse
+                  cx="0"
+                  cy="<%= type.wingspan / 4 %>"
+                  rx="<%= type.length / 2.4 %>"
+                  ry="<%= type.wingspan / 6 %>"
+                  fill="#000"
+                  opacity="0.15"
+                  filter="url(#softShadow)"
+                />
+
+                <!-- Aircraft -->
+                <% if type.svg_shape.present? %>
+                  <% if type.svg_shape.include?('http') || type.svg_shape.include?('https') %>
+                    <!-- External SVG image -->
+                    <image 
+                      href="<%= type.svg_shape %>" 
+                      x="<%= -(type.length || 8.0) / 2 %>" 
+                      y="<%= -(type.wingspan || 10.0) / 2 %>" 
+                      width="<%= type.length || 8.0 %>" 
+                      height="<%= type.wingspan || 10.0 %>" 
+                      class="aircraft-body"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
+                  <% else %>
+                    <!-- Inline SVG -->
+                    <%= raw type.svg_shape %>
+                  <% end %>
+                <% else %>
+                  <!-- Fallback: Professional aircraft shape using online-style design -->
+                  <% l = type.length || 8.0 %>
+                  <% w = type.wingspan || 10.0 %>
+                  <g class="aircraft-body">
+                    <!-- Main body/fuselage -->
+                    <ellipse cx="0" cy="0" rx="<%= l / 2 * 0.6 %>" ry="<%= l / 10 %>" fill="#3b82f6" stroke="#1e40af" stroke-width="0.25"/>
+                    <!-- Wings (top view) -->
+                    <path d="M <%= -w / 2 %> <%= -l / 15 %> L <%= -w / 2 * 0.8 %> <%= -l / 8 %> L <%= w / 2 * 0.8 %> <%= -l / 8 %> L <%= w / 2 %> <%= -l / 15 %> L <%= w / 2 %> <%= l / 15 %> L <%= w / 2 * 0.8 %> <%= l / 8 %> L <%= -w / 2 * 0.8 %> <%= l / 8 %> L <%= -w / 2 %> <%= l / 15 %> Z" fill="#2563eb" stroke="#1e40af" stroke-width="0.25" opacity="0.9"/>
+                    <!-- Nose -->
+                    <ellipse cx="<%= l / 2 * 0.6 %>" cy="0" rx="<%= l / 12 %>" ry="<%= l / 14 %>" fill="#2563eb" stroke="#1e40af" stroke-width="0.25"/>
+                    <!-- Tail -->
+                    <path d="M <%= -l / 2 * 0.6 %> 0 L <%= -l / 2 * 0.9 %> <%= -l / 12 %> L <%= -l / 2 * 0.9 %> <%= l / 12 %> Z" fill="#2563eb" stroke="#1e40af" stroke-width="0.25"/>
+                    <!-- Window highlights -->
+                    <circle cx="<%= l / 2 * 0.2 %>" cy="0" r="<%= l / 18 %>" fill="#93c5fd" opacity="0.6"/>
+                    <circle cx="<%= -l / 2 * 0.1 %>" cy="0" r="<%= l / 22 %>" fill="#93c5fd" opacity="0.6"/>
+                  </g>
+                <% end %>
+
+                <g pointer-events="none">
+                  <rect
+                    x="-3.2"
+                    y="<%= type.wingspan / 2 + 0.6 %>"
+                    width="6.4"
+                    height="2.2"
+                    rx="0.4"
+                    fill="white"
+                    stroke="#cbd5f5"
+                    stroke-width="0.2"
+                  />
+                  <text
+                    x="0"
+                    y="<%= type.wingspan / 2 + 2 %>"
+                    text-anchor="middle"
+                    font-size="1.4"
+                    font-weight="600"
+                    fill="#0f172a">
+                    <%= aircraft.tail_number %>
+                  </text>
+                </g>
+              </g>
+            <% end %>
+          </svg>
+        </div>
+
+          <aside class="bg-white rounded-2xl shadow-xl border border-slate-200 p-5 space-y-5 h-fit">
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-200">
+              <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+              </svg>
+              <h3 class="text-base font-bold text-slate-900">
+                Aircraft List
+              </h3>
+            </div>
+
+            <% unless @viewer_mode %>
+              <div class="bg-blue-50 rounded-xl p-3 border border-blue-200">
+                <div class="flex items-start gap-2">
+                  <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                  </svg>
+                  <div class="text-xs text-blue-800">
+                    <strong class="font-semibold">Edit Mode:</strong> Drag aircraft to reposition them.
+                  </div>
+                </div>
+              </div>
+            <% end %>
+
+            <div class="space-y-3 max-h-[60vh] overflow-y-auto">
+              <% @hangar_positions.each_with_index do |pos, index| %>
+                <% a = pos.aircraft %>
+                <% t = a.aircraft_type %>
+                <div class="rounded-xl border-2 border-slate-200 p-4 bg-gradient-to-br from-white to-slate-50 hover:border-blue-300 transition-all">
+                  <div class="flex items-start justify-between mb-2">
+                    <div class="flex items-center gap-2">
+                      <span class="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white text-xs font-bold">
+                        <%= index + 1 %>
+                      </span>
+                      <div class="font-bold text-slate-900">
+                        <%= a.tail_number %>
+                      </div>
+                    </div>
+                    <svg class="w-5 h-5 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/>
+                    </svg>
+                  </div>
+                  <div class="text-xs text-slate-600 mb-3">
+                    <%= t.manufacturer %> <%= t.model %>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs bg-slate-100 rounded-lg p-2">
+                    <div class="flex items-center gap-1">
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                      </svg>
+                      <span class="font-mono text-slate-700 font-medium">X: <%= pos.x.round(1) %></span>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <svg class="w-3 h-3 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4"/>
+                      </svg>
+                      <span class="font-mono text-slate-700 font-medium">Y: <%= pos.y.round(1) %></span>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="text-center py-20 text-slate-600">
+      No hangar data found. Run <code class="bg-slate-100 px-2 py-1 rounded">rails db:seed</code>.
+    </div>
+  <% end %>
+<% end %>

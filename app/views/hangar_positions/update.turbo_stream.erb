@@ -1,0 +1,20 @@
+
+<%= turbo_stream.replace "position_update_#{@hangar_position.id}" do %>
+  <div id="position_update_<%= @hangar_position.id %>" data-turbo-permanent class="hidden"></div>
+  <script>
+    const element = document.getElementById('hangar_position_<%= @hangar_position.id %>');
+    if (element) {
+      element.setAttribute('transform', 'translate(<%= @hangar_position.x || 0 %>, <%= @hangar_position.y || 0 %>) rotate(<%= @hangar_position.rotation || 0 %>)');
+      
+      const aircraftBody = element.querySelector('.aircraft-body');
+      if (aircraftBody) {
+        const originalFill = aircraftBody.getAttribute('fill');
+        aircraftBody.setAttribute('fill', '#10b981');
+        setTimeout(() => {
+          aircraftBody.setAttribute('fill', originalFill);
+        }, 300);
+      }
+    }
+  </script>
+<% end %>
+
